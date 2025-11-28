@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multi-Step Student Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Student Registration Form</h2>
+
+<!-- Step 1 -->
+<div id="step1" class="form-step active">
+    <h3>Step 1: Enter Student Details</h3>
+
+    <label>Name:</label>
+    <input type="text" id="name"><br><br>
+
+    <label>Email:</label>
+    <input type="email" id="email"><br><br>
+
+    <button onclick="goToStep2()">Next</button>
+</div>
+
+<!-- Step 2 -->
+<div id="step2" class="form-step">
+    <h3>Step 2: Summary</h3>
+
+    <p><b>Name:</b> <span id="showName"></span></p>
+    <p><b>Email:</b> <span id="showEmail"></span></p>
+
+    <button onclick="goBack()">Back</button>
+</div>
+
+<script>
+function goToStep2() {
+    // Get values
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+
+    // Display summary
+    document.getElementById("showName").innerText = name;
+    document.getElementById("showEmail").innerText = email;
+
+    // Switch to step 2
+    document.getElementById("step1").classList.remove("active");
+    document.getElementById("step2").classList.add("active");
+}
+
+function goBack() {
+    // Switch back to step 1
+    document.getElementById("step2").classList.remove("active");
+    document.getElementById("step1").classList.add("active");
+}
+</script>
+
+</body>
+</html>
